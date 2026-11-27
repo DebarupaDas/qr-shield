@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Shield - QR Scam Risk Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">🛡️ QR Shield</div>
+        <span class="nav-label">AI-Powered QR Security</span>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <span class="tag">AI CYBERSECURITY</span>
+            <h1>Scan Smart.<br><span>Stay Protected.</span></h1>
+            <p>
+                Analyze QR codes and suspicious URLs before opening them.
+                Identify potential phishing threats using machine learning.
+            </p>
+        </section>
+
+        <section class="analyzer-card">
+
+            <h2>Analyze a QR Code or URL</h2>
+            <p class="subtext">Choose how you want to check a link for potential threats.</p>
+
+            <div class="tabs">
+                <button id="urlTab" class="tab active">Enter URL</button>
+                <button id="qrTab" class="tab">Upload QR Code</button>
+            </div>
+
+            <div id="urlSection">
+                <label for="urlInput">Website URL</label>
+                <input
+                    type="text"
+                    id="urlInput"
+                    placeholder="Paste a suspicious link here..."
+                >
+                <button id="analyzeBtn" class="analyze-btn">
+                    Analyze URL
+                </button>
+            </div>
+
+            <div id="qrSection" class="hidden">
+                <label>Upload QR Code Image</label>
+                <div class="upload-box">
+    <input type="file" id="qrInput" accept="image/png,image/jpeg,image/jpg">
+
+    <p>Choose a QR code image from your device</p>
+    <span>PNG, JPG, JPEG</span>
+
+    <div id="previewContainer" class="hidden">
+        <img id="qrPreview" alt="Selected QR code preview">
+        <p>Selected QR Code Preview</p>
+    </div>
+</div>
+                <button id="scanBtn" class="analyze-btn">
+                    Scan QR Code
+                </button>
+            </div>
+
+            <div id="loading" class="hidden">
+                Analyzing... Please wait.
+            </div>
+
+            <div id="resultSection" class="hidden">
+                <p id="decodedUrl"></p>
+                <p id="decodedUrl" class="decoded-url"></p>
+
+<div id="verdict" class="verdict"></div>
+
+<div class="risk-container">
+    <div class="risk-heading">
+        <span>Risk Score</span>
+        <span id="riskScore">0%</span>
+    </div>
+
+    <div class="risk-bar">
+        <div id="riskProgress" class="risk-progress"></div>
+    </div>
+
+    <p id="riskLevel" class="risk-level"></p>
+</div>
+                
+                <h3>Security Indicators</h3>
+                <ul id="indicators"></ul>
+
+                <h3>Recommendation</h3>
+                <p id="recommendation"></p>
+            </div>
+
+            <div id="errorMessage" class="error"></div>
+            <button id="clearBtn" class="clear-btn">Clear Results</button>
+        </section>
+
+        <section class="safety-note">
+            <h3>🔒 Your Safety Matters</h3>
+            <p>
+                QR Shield analyzes links without automatically opening them.
+                Machine learning predictions are estimates and cannot guarantee
+                that a website is safe or malicious.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        QR Shield | AI-Based QR Code Scam Risk Analyzer | Academic Project
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
