@@ -258,7 +258,7 @@ async function scanQRCode() {
         formData.append("file", file);
 
         const response = await fetch(
-            "/api/scan_qr",
+            "/api/scan-qr",
             {
                 method: "POST",
                 body: formData
