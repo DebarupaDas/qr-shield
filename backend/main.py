@@ -6,6 +6,9 @@ import numpy as np
 
 from fastapi import FastAPI, HTTPException, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+
 from pydantic import BaseModel
 
 from feature_extractor import extract_features
@@ -61,10 +64,7 @@ class URLRequest(BaseModel):
 
 @app.get("/")
 def home():
-    return {
-        "message": "QR Shield API is running!",
-        "model_loaded": True
-    }
+    return FileResponse(BASE_DIR / "frontend" / "index.html")
 
 
 # ------------------------------------
@@ -169,3 +169,9 @@ async def scan_qr(file: UploadFile = File(...)):
         "decoded_url": decoded_text,
         **analysis
     }
+
+app.mount(
+    "/",
+    StaticFiles(directory=BASE_DIR / "frontend", html=True),
+    name="frontend"
+)

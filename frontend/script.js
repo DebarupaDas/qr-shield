@@ -175,7 +175,7 @@ async function analyzeURL() {
     try {
 
         const response = await fetch(
-            "http://127.0.0.1:8000/api/analyze",
+            "/api/analyze",
             {
                 method: "POST",
 
@@ -258,7 +258,7 @@ async function scanQRCode() {
         formData.append("file", file);
 
         const response = await fetch(
-            "http://127.0.0.1:8000/api/scan-qr",
+            "/api/scan_qr",
             {
                 method: "POST",
                 body: formData
